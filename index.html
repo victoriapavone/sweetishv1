@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweetish - Postres Saludables</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Global Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #fff8f4;
+      color: #5a463a;
+      line-height: 1.6;
+    }
+    
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+    
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    ul {
+      list-style: none;
+    }
+    
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      background-color: #ffb6b9;
+      padding: 15px 0;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    
+    .header-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+    
+    .logo-img {
+      width: 50px;
+      height: 50px;
+      background-color: #afd99c;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-right: 10px;
+    }
+    
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      color: white;
+    }
+    
+    .logo-main {
+      font-weight: bold;
+      font-size: 1.8rem;
+      line-height: 1.2;
+    }
+    
+    .logo-sub {
+      font-size: 0.8rem;
+      font-weight: normal;
+      letter-spacing: 2px;
+    }
+    
+    nav ul {
+      display: flex;
+    }
+    
+    nav ul li {
+      margin-left: 20px;
+    }
+    
+    nav ul li a {
+      color: white;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: opacity 0.3s;
+    }
+    
+    nav ul li a:hover {
+      opacity: 0.8;
+    }
+    
+    #cart-count {
+      background: white;
+      color: #ff6b6b;
+      border-radius: 50%;
+      padding: 2px 6px;
+      font-size: 0.8rem;
+      margin-left: 5px;
+    }
+    
+    /* Hero Section */
+    .hero {
+      background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1551024506-0bccd828d307?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1364&q=80');
+      background-size: cover;
+      background-position: center;
+      height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      position: relative;
+    }
+    
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+    }
+    
+    .btn {
+      display: inline-block;
+      background: #afd99c;
+      color: white;
+      padding: 12px 30px;
+      border-radius: 30px;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+      border: 2px solid #8bc34a;
+    }
+    
+    .btn:hover {
+      background: #8bc34a;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    /* Featured Products */
+    .featured-products {
+      padding: 80px 0;
+    }
+    
+    .section-title {
+      text-align: center;
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: #ff6b6b;
+      position: relative;
+    }
+    
+    .section-title::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #afd99c;
+      margin: 15px auto;
+      border-radius: 2px;
+    }
+    
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 30px;
+    }
+    
+    .product-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+    
+    .product-image {
+      height: 200px;
+      overflow: hidden;
+    }
+    
+    .product-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    
+    .product-card:hover img {
+      transform: scale(1.05);
+    }
+    
+    .product-info {
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+      justify-content: space-between;
+    }
+    
+    .product-info h3 {
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    
+    .product-info .price {
+      color: #ff6b6b;
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+    
+    .add-to-cart {
+      background: #afd99c;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .add-to-cart:hover {
+      background: #8bc34a;
+    }
+    
+    /* Categories */
+    .categories {
+      padding: 80px 0;
+      background: #f8f9fa;
+    }
+    
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 20px;
+    }
+    
+    .category-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      text-align: center;
+      padding: 20px;
+      transition: all 0.3s;
+    }
+    
+    .category-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+      border: 2px solid #afd99c;
+    }
+    
+    .category-image {
+      width: 100%;
+      height: 150px;
+      border-radius: 50%;
+      margin-bottom: 15px;
+      overflow: hidden;
+    }
+    
+    .category-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .category-card h3 {
+      font-size: 1.2rem;
+      color: #ff6b6b;
+    }
+    
+    /* Newsletter */
+    .newsletter {
+      background: linear-gradient(to right, #ff6b6b, #afd99c);
+      color: white;
+      padding: 60px 0;
+      text-align: center;
+      border-radius: 15px;
+      margin: 40px auto;
+      max-width: 1000px;
+    }
+    
+    .newsletter h2 {
+      margin-bottom: 20px;
+      font-size: 2rem;
+    }
+    
+    .newsletter-form {
+      max-width: 500px;
+      margin: 0 auto;
+      display: flex;
+      background: white;
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .newsletter-form input {
+      flex: 1;
+      padding: 12px 15px;
+      border: none;
+      font-size: 1rem;
+      outline: none;
+    }
+    
+    .newsletter-form button {
+      background: #afd99c;
+      color: white;
+      border: none;
+      padding: 0 25px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    
+    .newsletter-form button:hover {
+      background: #8bc34a;
+    }
+    
+    /* Benefits */
+    .benefits {
+      padding: 80px 0;
+      background-color: #f0f7eb;
+    }
+    
+    .benefit-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      text-align: center;
+    }
+    
+    .benefit-card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s;
+    }
+    
+    .benefit-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .benefit-icon {
+      background: #afd99c;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      color: white;
+      font-size: 1.8rem;
+    }
+    
+    .benefit-card h3 {
+      color: #ff6b6b;
+      margin-bottom: 15px;
+    }
+    
+    /* Footer */
+    footer {
+      background: #333;
+      color: white;
+      padding: 40px 0 20px;
+    }
+    
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    
+    .footer-logo {
+      flex: 1;
+      min-width: 250px;
+      margin-bottom: 30px;
+    }
+    
+    .footer-logo .logo {
+      display: flex;
+      flex-direction: column;
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    
+    .footer-links {
+      flex: 1;
+      min-width: 200px;
+      margin-bottom: 30px;
+    }
+    
+    .footer-links h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: #afd99c;
+    }
+    
+    .footer-links ul li {
+      margin-bottom: 10px;
+    }
+    
+    .footer-links a:hover {
+      color: #afd99c;
+    }
+    
+    .social-links {
+      flex: 1;
+      min-width: 200px;
+      margin-bottom: 30px;
+    }
+    
+    .social-links h3 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: #afd99c;
+    }
+    
+    .social-icons {
+      display: flex;
+      gap: 15px;
+    }
+    
+    .social-icons a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: #afd99c;
+      border-radius: 50%;
+      color: white;
+      font-size: 1.2rem;
+      transition: all 0.3s;
+    }
+    
+    .social-icons a:hover {
+      background: #8bc34a;
+      transform: translateY(-3px);
+    }
+    
+    .copyright {
+      text-align: center;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      width: 100%;
+      color: #afd99c;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-container {
+        flex-direction: column;
+        text-align: center;
+      }
+      .logo-container {
+        justify-content: center;
+        margin-bottom: 15px;
+      }
+      nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      nav ul li {
+        margin: 5px 10px;
+      }
+      .hero {
+        height: 400px;
+      }
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .newsletter-form {
+        flex-direction: column;
+      }
+      .newsletter-form input,
+      .newsletter-form button {
+        width: 100%;
+        padding: 12px;
+        border-radius: 0;
+      }
+      .benefit-container {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 5px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1000;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-container">
+      <div class="logo-container">
+        <div class="logo-img">
+          S
+        </div>
+        <div class="logo-text">
+          <div class="logo-main">SWEETISH</div>
+          <div class="logo-sub">HEALTHY DESSERTS</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="productos.html">Productos</a></li>
+          <li><a href="carrito.html">Carrito <span id="cart-count">(0)</span></a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="preguntas.html">FAQ</a></li>
+          <li><a href="blog.html">Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Postres Saludables Deliciosos</h1>
+      <p>Disfruta sin culpa con nuestras opciones saludables, hechas con ingredientes naturales y sin azúcares añadidos</p>
+      <a href="productos.html" class="btn">Ver Productos <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- Featured Products -->
+  <section class="featured-products">
+    <div class="container">
+      <h2 class="section-title">Productos Destacados</h2>
+      <div class="product-grid">
+        <!-- Product 1 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Cheesecake de Frutos Rojos">
+          </div>
+          <div class="product-info">
+            <h3>Cheesecake de Frutos Rojos</h3>
+            <div class="price">$25.00</div>
+            <button class="add-to-cart" data-id="1" data-name="Cheesecake de Frutos Rojos" data-price="25.00" data-image="https://images.unsplash.com/photo-1563805042-7684c019e1cb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80">
+              <i class="fas fa-shopping-cart"></i> Agregar al Carrito
+            </button>
+          </div>
+        </div>
+        
+        <!-- Product 2 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1627834377411-8da5f4f09de8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Brownie de Chocolate">
+          </div>
+          <div class="product-info">
+            <h3>Brownie de Chocolate</h3>
+            <div class="price">$15.00</div>
+            <button class="add-to-cart" data-id="2" data-name="Brownie de Chocolate" data-price="15.00" data-image="https://images.unsplash.com/photo-1627834377411-8da5f4f09de8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80">
+              <i class="fas fa-shopping-cart"></i> Agregar al Carrito
+            </button>
+          </div>
+        </div>
+        
+        <!-- Product 3 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1603532648955-a039f2e364da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Galletas de Avena">
+          </div>
+          <div class="product-info">
+            <h3>Galletas de Avena</h3>
+            <div class="price">$8.00</div>
+            <button class="add-to-cart" data-id="3" data-name="Galletas de Avena" data-price="8.00" data-image="https://images.unsplash.com/photo-1603532648955-a039f2e364da?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80">
+              <i class="fas fa-shopping-cart"></i> Agregar al Carrito
+            </button>
+          </div>
+        </div>
+        
+        <!-- Product 4 -->
+        <div class="product-card">
+          <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1596223575327-99a5be4faf1c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Queque de Zanahoria">
+          </div>
+          <div class="product-info">
+            <h3>Queque de Zanahoria</h3>
+            <div class="price">$20.00</div>
+            <button class="add-to-cart" data-id="4" data-name="Queque de Zanahoria" data-price="20.00" data-image="https://images.unsplash.com/photo-1596223575327-99a5be4faf1c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80">
+              <i class="fas fa-shopping-cart"></i> Agregar al Carrito
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="benefits">
+    <div class="container">
+      <h2 class="section-title">Beneficios Sweetish</h2>
+      <div class="benefit-container">
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-heart"></i>
+          </div>
+          <h3>Saludable</h3>
+          <p>Postres elaborados con ingredientes naturales, sin conservantes ni azúcares añadidos</p>
+        </div>
+        
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-leaf"></i>
+          </div>
+          <h3>Natural</h3>
+          <p>Utilizamos solo ingredientes frescos y de origen sostenible</p>
+        </div>
+        
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-seedling"></i>
+          </div>
+          <h3>Vegano</h3>
+          <p>Amplia selección de opciones veganas sin comprometer el sabor</p>
+        </div>
+        
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h3>Rápido</h3>
+          <p>Entrega en 24-48 horas para que disfrutes de postres frescos</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories">
+    <div class="container">
+      <h2 class="section-title">Nuestras Categorías</h2>
+      <div class="category-grid">
+        <a href="productos.html?categoria=cheesecake" class="category-card">
+          <div class="category-image">
+            <img src="https://images.unsplash.com/photo-1578775887804-699de7086ff9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Cheesecakes">
+          </div>
+          <h3>Cheesecakes</h3>
+        </a>
+        
+        <a href="productos.html?categoria=galletas" class="category-card">
+          <div class="category-image">
+            <img src="https://images.unsplash.com/photo-1581287651255-9a9b0b0a1b0c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Galletas">
+          </div>
+          <h3>Galletas</h3>
+        </a>
+        
+        <a href="productos.html?categoria=queques" class="category-card">
+          <div class="category-image">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1389&q=80" alt="Queques">
+          </div>
+          <h3>Queques</h3>
+        </a>
+        
+        <a href="productos.html?categoria=brownies" class="category-card">
+          <div class="category-image">
+            <img src="https://images.unsplash.com/photo-1606313564200-75b6c2a55b24?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1374&q=80" alt="Brownies">
+          </div>
+          <h3>Brownies</h3>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="container">
+    <div class="newsletter">
+      <h2>¡Suscríbete a Nuestro Newsletter!</h2>
+      <p>Recibe recetas saludables, promociones exclusivas y más</p>
+      <form class="newsletter-form">
+        <input type="email" placeholder="Tu correo electrónico" required>
+        <button type="submit">Suscribirse <i class="fas fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-container">
+        <div class="footer-logo">
+          <div class="logo">
+            <span class="logo-main">SWEETISH</span>
+            <span class="logo-sub">HEALTHY DESSERTS</span>
+          </div>
+          <p>Postres saludables hechos con ingredientes naturales y amor. Disfruta sin culpa con nuestras deliciosas creaciones.</p>
+        </div>
+        
+        <div class="footer-links">
+          <h3>Enlaces Rápidos</h3>
+          <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li><a href="productos.html">Productos</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+          </ul>
+        </div>
+        
+        <div class="social-links">
+          <h3>Síguenos</h3>
+          <div class="social-icons">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-pinterest-p"></i></a>
+            <a href="#"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+      
+      <div class="copyright">
+        <p>&copy; 2025 Sweetish. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Sistema de carrito compartido
+    class CartSystem {
+      constructor() {
+        this.cart = JSON.parse(localStorage.getItem('sweetish-cart')) || [];
+        this.initEvents();
+        this.updateCartCount();
+      }
+      
+      initEvents() {
+        // Eventos para agregar al carrito
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const product = this.getProductData(e.target);
+            this.addToCart(product);
+            this.showAddedNotification(product);
+          });
+        });
+        
+        // Eventos para eliminar del carrito
+        document.addEventListener('click', (e) => {
+          if (e.target.closest('.remove-item')) {
+            const id = e.target.closest('.remove-item').dataset.id;
+            this.removeFromCart(id);
+          }
+        });
+      }
+      
+      getProductData(element) {
+        const card = element.closest('.product-card');
+        return {
+          id: element.dataset.id,
+          name: element.dataset.name,
+          price: parseFloat(element.dataset.price),
+          image: element.dataset.image,
+          quantity: 1
+        };
+      }
+      
+      addToCart(product) {
+        const existing = this.cart.find(p => p.id === product.id);
+        
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          this.cart.push(product);
+        }
+        
+        this.saveCart();
+        this.updateCartCount();
+        this.showToast(`${product.name} agregado al carrito`);
+      }
+      
+      removeFromCart(id) {
+        this.cart = this.cart.filter(item => item.id !== id);
+        this.saveCart();
+        this.updateCartCount();
+      }
+      
+      saveCart() {
+        localStorage.setItem('sweetish-cart', JSON.stringify(this.cart));
+      }
+      
+      updateCartCount() {
+        const count = this.cart.reduce((total, item) => total + item.quantity, 0);
+        document.querySelectorAll('#cart-count').forEach(el => {
+          el.textContent = count > 0 ? `(${count})` : '(0)';
+        });
+      }
+      
+      showAddedNotification(product) {
+        const btn = document.querySelector(`.add-to-cart[data-id="${product.id}"]`);
+        if (!btn) return;
+        
+        const originalHTML = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i> Agregado';
+        btn.style.backgroundColor = '#8bc34a';
+        
+        setTimeout(() => {
+          btn.innerHTML = originalHTML;
+          btn.style.backgroundColor = '';
+        }, 1500);
+      }
+      
+      showToast(message) {
+        const toast = document.getElementById('toast');
+        toast.textContent = message;
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      }
+    }
+
+    // Inicializar el sistema de carrito al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+      window.cartSystem = new CartSystem();
+      
+      // Newsletter form submission
+      const newsletterForm = document.querySelector('.newsletter-form');
+      newsletterForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const email = newsletterForm.querySelector('input').value;
+        cartSystem.showToast(`¡Gracias por suscribirte con ${email}!`);
+        newsletterForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>

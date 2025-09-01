@@ -1,0 +1,403 @@
+/* Estilos generales */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fff8f4;
+  color: #333;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Header */
+header {
+  background-color: #ffb6b9;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #fff;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+.nav-links li a {
+  color: #fff;
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: #6b4c4c;
+}
+
+/* Banner Carrusel con controles */
+.banner-carousel {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  margin: 2rem auto;
+  max-width: 1000px;
+  border-radius: 15px;
+}
+
+.carousel-container {
+  position: relative;
+  width: 100%;
+  height: 300px;
+}
+
+.carousel-slide {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  height: 100%;
+}
+
+.carousel-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  flex-shrink: 0;
+  border-radius: 15px;
+}
+
+.carousel-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 0, 0, 0.4);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  cursor: pointer;
+  font-size: 24px;
+  border-radius: 50%;
+  z-index: 10;
+}
+
+.carousel-btn:hover {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.prev-btn {
+  left: 15px;
+}
+
+.next-btn {
+  right: 15px;
+}
+
+/* Banner estático opcional (si usas uno diferente) */
+.banner {
+  background: linear-gradient(to right, #ffe3e0, #fff8f4);
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.banner h2 {
+  font-size: 2.5em;
+  margin-bottom: 10px;
+  color: #d94f4f;
+}
+
+.banner p {
+  font-size: 1.2em;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.banner img {
+  max-width: 90%;
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* Categorías */
+.categorias {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.categorias h3 {
+  font-size: 1.8em;
+  margin-bottom: 20px;
+}
+
+.categoria-container {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.categoria {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  width: 180px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: transform 0.3s ease;
+}
+
+.categoria:hover {
+  transform: translateY(-5px);
+}
+
+.categoria img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.categoria p {
+  margin-top: 10px;
+  font-weight: bold;
+  color: #d94f4f;
+}
+
+/* Productos recomendados */
+.recomendados {
+  padding: 40px 20px;
+  background-color: #fff0eb;
+}
+
+.recomendados h3 {
+  font-size: 1.8em;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.productos {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.producto {
+  background-color: #fff;
+  padding: 15px;
+  border-radius: 15px;
+  width: 200px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.producto:hover {
+  transform: translateY(-5px);
+}
+
+.producto img {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.producto p {
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+.producto button {
+  margin-top: 8px;
+  padding: 6px 12px;
+  background-color: #d94f4f;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.producto button:hover {
+  background-color: #b83c3c;
+}
+
+/* Footer */
+footer {
+  background-color: #ffb6b9;
+  color: white;
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9em;
+}
+.producto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 30px;
+}
+.producto {
+  background-color: #fff8f4;
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+.producto h4 {
+  margin: 10px 0;
+  color: #d94f4f;
+}
+.producto p {
+  font-size: 0.9em;
+  display: none;
+  color: #444;
+}
+.producto.active p {
+  display: block;
+  margin-top: 10px;
+}
+.producto img {
+  width: 100%;
+  border-radius: 10px;
+}
+.acciones {
+  margin-top: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+}
+.acciones input[type="number"] {
+  width: 60px;
+  padding: 5px;
+}
+.acciones button {
+  background-color: #d94f4f;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.acciones button:hover {
+  background-color: #b83c3c;
+}
+
+/* Contenedor general */
+.tienda-container {
+  display: flex;
+  gap: 2rem;
+  padding: 2rem;
+  background-color: #fff9f3;
+  color: #5a463a;
+}
+
+/* Filtros */
+.filtros {
+  width: 220px;
+  background-color: #f6eee7;
+  padding: 1rem;
+  border-radius: 10px;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.filtros h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.filtro-categoria h3 {
+  font-size: 1.1rem;
+  margin-top: 1rem;
+}
+
+.filtro-categoria ul {
+  list-style: none;
+  padding: 0;
+}
+
+.filtro-categoria li {
+  margin: 0.3rem 0;
+}
+
+/* Productos */
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 2rem;
+  flex: 1;
+}
+
+/* Card */
+.producto {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e0d4c6;
+  border-radius: 15px;
+  background-color: #fff;
+  transition: transform 0.3s ease;
+  cursor: pointer;
+}
+
+.producto img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.producto:hover {
+  transform: scale(1.03);
+  border-color: #d4af7f;
+}
+
+.info-hover {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(245, 235, 220, 0.95);
+  padding: 1rem;
+  transform: translateY(100%);
+  transition: transform 0.3s ease;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.producto:hover .info-hover {
+  transform: translateY(0);
+}
+
+/* Acciones */
+.acciones {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.acciones input {
+  width: 50px;
+  padding: 0.2rem;
+}
+
+.acciones button {
+  background-color: #d4af7f;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.acciones button:hover {
+  background-color: #b8916b;
+}
+  

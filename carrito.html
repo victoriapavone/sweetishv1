@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compras - Sweetish</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #fff9f3;
+      color: #5a463a;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #ffb6b9, #ff8a94);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .logo-circle {
+      width: 45px;
+      height: 45px;
+      background: linear-gradient(135deg, #afd99c, #8bc34a);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 1.5rem;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .logo-text {
+      color: white;
+    }
+    
+    .logo-main {
+      font-size: 1.8rem;
+      font-weight: bold;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+    }
+    
+    .logo-sub {
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      text-shadow: 1px 1px 1px rgba(0,0,0,0.1);
+    }
+    
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 600;
+      transition: all 0.3s;
+      padding: 8px 12px;
+      border-radius: 20px;
+    }
+    
+    nav a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    
+    nav a.active {
+      background: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+    
+    .cart-icon {
+      position: relative;
+    }
+    
+    #cart-count {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: white;
+      color: #ff6b6b;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: bold;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    
+    /* Contenido principal */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .cart-container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 30px auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 350px;
+      gap: 30px;
+    }
+    
+    .cart-title {
+      font-size: 2.5rem;
+      color: #d94f4f;
+      margin-bottom: 30px;
+      text-align: center;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #afd99c;
+      width: 100%;
+      grid-column: 1 / -1;
+    }
+    
+    /* Productos en carrito */
+    .cart-items {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      padding: 30px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .cart-items:hover {
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+    
+    .cart-item {
+      display: grid;
+      grid-template-columns: 120px 1fr 150px 150px;
+      gap: 25px;
+      padding: 25px 0;
+      border-bottom: 1px solid #f0f0f0;
+      align-items: center;
+      transition: transform 0.3s ease;
+      width: 100%;
+      max-width: 900px;
+    }
+    
+    .cart-item:hover {
+      transform: translateY(-3px);
+    }
+    
+    .cart-item:last-child {
+      border-bottom: none;
+    }
+    
+    .item-image {
+      width: 120px;
+      height: 120px;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .item-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+    
+    .item-image:hover img {
+      transform: scale(1.05);
+    }
+    
+    .item-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    
+    .item-name {
+      font-size: 1.4rem;
+      font-weight: bold;
+      color: #d94f4f;
+      margin-bottom: 8px;
+    }
+    
+    .item-options {
+      color: #777;
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+    
+    .item-price {
+      color: #afd99c;
+      font-weight: bold;
+      font-size: 1.2rem;
+      margin-bottom: 10px;
+    }
+    
+    .item-quantity {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .quantity-controls {
+      display: flex;
+      align-items: center;
+      border: 2px solid #afd99c;
+      border-radius: 30px;
+      overflow: hidden;
+      background: white;
+    }
+    
+    .quantity-btn {
+      width: 40px;
+      height: 40px;
+      background: #afd99c;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border: none;
+      transition: all 0.3s;
+    }
+    
+    .quantity-btn:hover {
+      background: #8bc34a;
+      transform: scale(1.1);
+    }
+    
+    .quantity-input {
+      width: 45px;
+      height: 40px;
+      text-align: center;
+      border: none;
+      font-size: 1.2rem;
+      font-weight: bold;
+      background: transparent;
+    }
+    
+    .item-total {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.3rem;
+      color: #d94f4f;
+    }
+    
+    .remove-item {
+      color: #ff6b6b;
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      font-size: 1rem;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+    
+    .remove-item:hover {
+      color: white;
+      background: #ff6b6b;
+      box-shadow: 0 3px 8px rgba(255, 107, 107, 0.3);
+    }
+    
+    /* Resumen del pedido */
+    .order-summary {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      padding: 25px;
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+      transition: all 0.3s ease;
+      align-self: flex-start;
+    }
+    
+    .order-summary:hover {
+      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    }
+    
+    .summary-title {
+      font-size: 1.6rem;
+      color: #d94f4f;
+      margin-bottom: 25px;
+      text-align: center;
+      padding-bottom: 12px;
+      border-bottom: 2px solid #afd99c;
+    }
+    
+    .summary-details {
+      margin-bottom: 25px;
+    }
+    
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 15px;
+      padding-bottom: 15px;
+      border-bottom: 1px dashed #eee;
+    }
+    
+    .summary-label {
+      color: #777;
+      font-size: 1.1rem;
+    }
+    
+    .summary-value {
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+    
+    .discount-value {
+      color: #4CAF50;
+    }
+    
+    .free-shipping {
+      color: #4CAF50;
+      font-weight: bold;
+    }
+    
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-top: 25px;
+      padding-top: 20px;
+      border-top: 2px solid #afd99c;
+    }
+    
+    .total-label {
+      color: #d94f4f;
+    }
+    
+    .total-price {
+      color: #afd99c;
+      font-size: 1.6rem;
+    }
+    
+    .checkout-btn {
+      background: linear-gradient(135deg, #afd99c, #8bc34a);
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 16px;
+      border-radius: 30px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 4px 10px rgba(139, 195, 74, 0.3);
+    }
+    
+    .checkout-btn:hover {
+      background: linear-gradient(135deg, #8bc34a, #6a9e3a);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(139, 195, 74, 0.4);
+    }
+    
+    .checkout-btn:active {
+      transform: translateY(1px);
+    }
+    
+    .continue-shopping {
+      display: block;
+      text-align: center;
+      margin-top: 20px;
+      color: #d94f4f;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.3s;
+      padding: 10px 15px;
+      border-radius: 20px;
+      font-size: 1.1rem;
+    }
+    
+    .continue-shopping:hover {
+      background: rgba(217, 79, 79, 0.1);
+      text-decoration: none;
+    }
+    
+    /* Carrito vacío */
+    .empty-cart {
+      text-align: center;
+      padding: 60px 20px;
+      grid-column: 1 / -1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 50vh;
+    }
+    
+    .empty-icon {
+      font-size: 7rem;
+      color: #afd99c;
+      margin-bottom: 30px;
+      transition: transform 0.3s ease;
+    }
+    
+    .empty-icon:hover {
+      transform: scale(1.1);
+    }
+    
+    .empty-title {
+      font-size: 2.4rem;
+      color: #d94f4f;
+      margin-bottom: 20px;
+    }
+    
+    .empty-text {
+      font-size: 1.2rem;
+      color: #777;
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.8;
+    }
+    
+    .shop-btn {
+      background: linear-gradient(135deg, #afd99c, #8bc34a);
+      color: white;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 30px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(139, 195, 74, 0.3);
+    }
+    
+    .shop-btn:hover {
+      background: linear-gradient(135deg, #8bc34a, #6a9e3a);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(139, 195, 74, 0.4);
+    }
+    
+    .shop-btn:active {
+      transform: translateY(1px);
+    }
+    
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #4CAF50;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 5px;
+      box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+      transform: translateY(100px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+    }
+    
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #ffb6b9, #ff8a94);
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: auto;
+      font-size: 1.1rem;
+    }
+    
+    /* Responsive */
+    @media (max-width: 1000px) {
+      .cart-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .order-summary {
+        position: static;
+        max-width: 600px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      
+      .cart-item {
+        grid-template-columns: 120px 1fr;
+        grid-template-rows: auto auto;
+        gap: 20px;
+      }
+      
+      .item-quantity, .item-total {
+        grid-column: span 2;
+        justify-content: center;
+        padding-left: 0;
+      }
+      
+      .item-details {
+        text-align: center;
+        align-items: center;
+      }
+      
+      .remove-item {
+        justify-content: center;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      nav ul {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      
+      .cart-title {
+        font-size: 2.2rem;
+      }
+      
+      .cart-item {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 30px 0;
+      }
+      
+      .item-image {
+        width: 180px;
+        height: 180px;
+        margin: 0 auto 15px;
+      }
+      
+      .item-quantity {
+        padding-left: 0;
+        justify-content: center;
+        margin: 15px 0;
+      }
+      
+      .item-total {
+        justify-content: center;
+        margin-top: 10px;
+        font-size: 1.4rem;
+      }
+      
+      .empty-title {
+        font-size: 2rem;
+      }
+      
+      .empty-text {
+        font-size: 1.1rem;
+      }
+    }
+    
+    /* Animaciones */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .cart-item {
+      animation: fadeIn 0.5s ease forwards;
+    }
+    
+    /* Centrado general */
+    .center-content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <div class="logo-circle">S</div>
+      <div class="logo-text">
+        <div class="logo-main">SWEETISH</div>
+        <div class="logo-sub">HEALTHY DESSERTS</div>
+      </div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="productos.html">Productos</a></li>
+        <li><a href="carrito.html" class="cart-icon active">Carrito <span id="cart-count">(0)</span></a></li>
+        <li><a href="contacto.html">Contáctanos</a></li>
+        <li><a href="preguntas.html">FAQ</a></li>
+        <li><a href="blog.html">Blog</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="cart-container">
+    <h1 class="cart-title">Tu Carrito de Compras</h1>
+    
+    <div class="cart-items center-content" id="cart-items">
+      <!-- Los elementos del carrito se generarán con JavaScript -->
+    </div>
+    
+    <div class="order-summary" id="order-summary">
+      <h2 class="summary-title">Resumen del Pedido</h2>
+      <div class="summary-details">
+        <div class="summary-row">
+          <span class="summary-label">Subtotal</span>
+          <span class="summary-value" id="subtotal">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Descuento</span>
+          <span class="summary-value discount-value" id="discount">-$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Envío</span>
+          <span class="summary-value" id="shipping">$0.00</span>
+        </div>
+        <div class="summary-row">
+          <span class="summary-label">Impuestos</span>
+          <span class="summary-value" id="taxes">$0.00</span>
+        </div>
+        <div class="summary-total">
+          <span class="total-label">Total</span>
+          <span class="total-price" id="total">$0.00</span>
+        </div>
+      </div>
+      <button class="checkout-btn" id="checkout-btn">
+        <i class="fas fa-lock"></i> Proceder al Pago
+      </button>
+      <a href="productos.html" class="continue-shopping">
+        <i class="fas fa-arrow-left"></i> Continuar Comprando
+      </a>
+    </div>
+    
+    <div class="empty-cart" id="empty-cart" style="display: none;">
+      <div class="empty-icon">
+        <i class="fas fa-shopping-cart"></i>
+      </div>
+      <h2 class="empty-title">Tu carrito está vacío</h2>
+      <p class="empty-text">Aún no has agregado ningún producto a tu carrito. Explora nuestros deliciosos postres saludables y encuentra tu favorito.</p>
+      <a href="productos.html" class="shop-btn">
+        <i class="fas fa-utensils"></i> Ver Productos
+      </a>
+    </div>
+  </main>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast">
+    <i class="fas fa-check-circle"></i>
+    <span id="toast-message"></span>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Sweetish. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    // Datos de productos de ejemplo
+    const sampleProducts = [
+      {
+        id: 'prod1',
+        name: 'Tarta de Fresa Saludable',
+        price: 8.50,
+        image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+        options: 'Sin azúcar añadida'
+      },
+      {
+        id: 'prod2',
+        name: 'Brownie de Chocolate Vegano',
+        price: 6.75,
+        image: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+        options: 'Sin gluten'
+      },
+      {
+        id: 'prod3',
+        name: 'Galletas de Avena y Pasas',
+        price: 4.25,
+        image: 'https://images.unsplash.com/photo-1590080874088-eec64895b423?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80',
+        options: 'Sin lácteos'
+      }
+    ];
+    
+    // Sistema de carrito mejorado
+    class CartSystem {
+      constructor() {
+        // Usar la misma clave en ambas páginas
+        this.cart = JSON.parse(localStorage.getItem('sweetish-cart')) || [];
+        this.initEvents();
+        this.updateCartCount();
+        this.updateCartDisplay();
+        
+        // Si el carrito está vacío, agregar productos de muestra
+        if (this.cart.length === 0 && window.location.search.includes('demo=true')) {
+          this.addSampleProducts();
+        }
+      }
+      
+      addSampleProducts() {
+        sampleProducts.forEach(product => {
+          this.addToCart({
+            ...product,
+            quantity: Math.floor(Math.random() * 3) + 1
+          });
+        });
+      }
+      
+      addToCart(product) {
+        const existingItem = this.cart.find(item => item.id === product.id);
+        
+        if (existingItem) {
+          existingItem.quantity += product.quantity;
+        } else {
+          this.cart.push({
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            image: product.image,
+            options: product.options,
+            quantity: product.quantity
+          });
+        }
+        
+        this.saveCart();
+        this.updateCartCount();
+        this.updateCartDisplay();
+        this.showToast('Producto agregado al carrito');
+      }
+      
+      initEvents() {
+        // Eventos para eliminar del carrito
+        document.addEventListener('click', (e) => {
+          if (e.target.closest('.remove-item')) {
+            const id = e.target.closest('.remove-item').dataset.id;
+            this.removeFromCart(id);
+          }
+        });
+        
+        // Eventos para cambiar cantidad
+        document.addEventListener('click', (e) => {
+          if (e.target.classList.contains('quantity-btn')) {
+            const action = e.target.dataset.action;
+            const id = e.target.dataset.id;
+            this.updateQuantity(id, action);
+          }
+        });
+        
+        // Eventos para inputs de cantidad
+        document.addEventListener('input', (e) => {
+          if (e.target.classList.contains('quantity-input')) {
+            const id = e.target.dataset.id;
+            const newQuantity = parseInt(e.target.value) || 1;
+            this.setQuantity(id, newQuantity);
+          }
+        });
+        
+        // Botón de pago
+        document.getElementById('checkout-btn').addEventListener('click', () => {
+          if (this.cart.length > 0) {
+            this.showToast('¡Redirigiendo al proceso de pago!');
+            // Simular redirección después de 2 segundos
+            setTimeout(() => {
+              alert('¡Gracias por tu compra! Este es un sistema de demostración.');
+            }, 2000);
+          } else {
+            this.showToast('Tu carrito está vacío. Agrega productos antes de continuar.');
+          }
+        });
+      }
+      
+      updateCartCount() {
+        const count = this.cart.reduce((total, item) => total + item.quantity, 0);
+        document.querySelectorAll('#cart-count').forEach(el => {
+          el.textContent = count > 0 ? `(${count})` : '(0)';
+        });
+      }
+      
+      updateCartDisplay() {
+        const cartItemsContainer = document.getElementById('cart-items');
+        const emptyCartContainer = document.getElementById('empty-cart');
+        const orderSummary = document.getElementById('order-summary');
+        
+        if (this.cart.length === 0) {
+          cartItemsContainer.style.display = 'none';
+          orderSummary.style.display = 'none';
+          emptyCartContainer.style.display = 'flex';
+          return;
+        }
+        
+        cartItemsContainer.style.display = 'flex';
+        orderSummary.style.display = 'block';
+        emptyCartContainer.style.display = 'none';
+        
+        // Renderizar productos en carrito
+        cartItemsContainer.innerHTML = '';
+        this.cart.forEach(item => {
+          const itemElement = document.createElement('div');
+          itemElement.className = 'cart-item';
+          itemElement.innerHTML = `
+            <div class="item-image">
+              <img src="${item.image}" alt="${item.name}">
+            </div>
+            <div class="item-details">
+              <div class="item-name">${item.name}</div>
+              <div class="item-options">${item.options}</div>
+              <div class="item-price">$${item.price.toFixed(2)}</div>
+              <button class="remove-item" data-id="${item.id}">
+                <i class="fas fa-trash"></i> Eliminar
+              </button>
+            </div>
+            <div class="item-quantity">
+              <div class="quantity-controls">
+                <button class="quantity-btn" data-id="${item.id}" data-action="decrease">-</button>
+                <input type="number" class="quantity-input" value="${item.quantity}" min="1" max="10" data-id="${item.id}">
+                <button class="quantity-btn" data-id="${item.id}" data-action="increase">+</button>
+              </div>
+            </div>
+            <div class="item-total">
+              $${(item.price * item.quantity).toFixed(2)}
+            </div>
+          `;
+          cartItemsContainer.appendChild(itemElement);
+        });
+        
+        // Calcular totales
+        this.updateTotals();
+      }
+      
+      updateTotals() {
+        const subtotal = this.cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+        const discount = subtotal > 50 ? subtotal * 0.1 : 0; // 10% de descuento en pedidos > $50
+        const shipping = subtotal > 30 ? 0 : 5.99; // Envío gratis en pedidos > $30
+        const taxes = subtotal * 0.08; // Impuesto del 8%
+        const total = subtotal - discount + shipping + taxes;
+        
+        document.getElementById('subtotal').textContent = `$${subtotal.toFixed(2)}`;
+        document.getElementById('discount').textContent = `-$${discount.toFixed(2)}`;
+        document.getElementById('shipping').textContent = shipping === 0 ? 'Gratis' : `$${shipping.toFixed(2)}`;
+        document.getElementById('shipping').className = shipping === 0 ? 'summary-value free-shipping' : 'summary-value';
+        document.getElementById('taxes').textContent = `$${taxes.toFixed(2)}`;
+        document.getElementById('total').textContent = `$${total.toFixed(2)}`;
+      }
+      
+      removeFromCart(id) {
+        this.cart = this.cart.filter(item => item.id !== id);
+        this.saveCart();
+        this.updateCartCount();
+        this.updateCartDisplay();
+        this.showToast('Producto eliminado del carrito');
+      }
+      
+      updateQuantity(id, action) {
+        const item = this.cart.find(item => item.id === id);
+        if (!item) return;
+        
+        if (action === 'increase') {
+          if (item.quantity < 10) item.quantity++;
+        } else if (action === 'decrease') {
+          if (item.quantity > 1) item.quantity--;
+        }
+        
+        this.saveCart();
+        this.updateCartCount();
+        this.updateCartDisplay();
+      }
+      
+      setQuantity(id, quantity) {
+        if (quantity < 1 || quantity > 10) return;
+        
+        const item = this.cart.find(item => item.id === id);
+        if (item) {
+          item.quantity = quantity;
+          this.saveCart();
+          this.updateCartCount();
+          this.updateCartDisplay();
+        }
+      }
+      
+      saveCart() {
+        localStorage.setItem('sweetish-cart', JSON.stringify(this.cart));
+      }
+      
+      showToast(message) {
+        const toast = document.getElementById('toast');
+        const toastMessage = document.getElementById('toast-message');
+        toastMessage.textContent = message;
+        toast.classList.add('show');
+        
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      }
+    }
+
+    // Inicializar el sistema de carrito al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+      window.cartSystem = new CartSystem();
+      
+      // Parámetro para cargar demo
+      const urlParams = new URLSearchParams(window.location.search);
+      const demo = urlParams.get('demo');
+      
+      if (demo === 'true') {
+        cartSystem.addSampleProducts();
+      }
+    });
+  </script>
+</body>
+</html>
